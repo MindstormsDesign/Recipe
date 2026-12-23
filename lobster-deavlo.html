@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lobster DeAvlo | Lou Luciano’s recipe</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f46;--red:#ae3020;--line:#cfcaba;--cream:#fcf8ee}
+body{margin:0 auto;width:90%;max-width:1220px;color:var(--ink);background:var(--cream);font:17px/1.55 Arial,sans-serif}
+header,nav,.row,button,a,.timer{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+header{padding:19px 0;border-bottom:4px double var(--ink)}
+.brand,h1,h2,h3{font-family:Georgia,serif;margin:0;line-height:1.1}
+.brand{font-size:clamp(21px,2vw,30px);font-weight:bold;letter-spacing:-1px;gap:6px}
+.brand svg{width:65px;height:46px;color:var(--red)}
+button,a,select{color:inherit;text-decoration:none;font:600 15px Arial,sans-serif;cursor:pointer;background:none;border:0;padding:0}
+button,a{min-height:44px}
+nav{gap:32px}
+nav a:hover,.reset:hover{text-decoration:underline}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.print,.cta,.timer button,select{border:1px solid;border-radius:7px;padding:0 18px;justify-content:center}
+.print:hover,.timer button:hover{background:#ece8dc}
+.hero,main{display:grid;grid-template-columns:41% 54%;justify-content:space-between}
+.hero{padding:42px 0;align-items:center;border-bottom:4px double}
+.hero img{width:100%;height:100%;min-height:430px;max-height:570px;object-fit:cover;border-radius:14px}
+.small,form h3{font:bold 12px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:2px;color:var(--red)}
+.small{display:flex;gap:13px;align-items:center}
+.small:before{content:'';width:36px;height:2px;background:currentColor}
+h1{font-size:clamp(72px,7.7vw,113px);line-height:.91;letter-spacing:-.055em;margin:22px 0}
+em{display:block;color:var(--red);font-weight:normal}
+.intro{font:clamp(19px,1.55vw,23px)/1.45 Georgia,serif;max-width:39ch}
+.stats{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:15px;font-weight:bold;margin:24px 0}
+.stats span{margin-left:9px;padding-left:18px;border-left:1px solid var(--line)}
+.cta{background:var(--red);color:white;width:fit-content;padding:17px 24px;gap:22px;border:0;font-size:16px}
+.cta:hover{background:#842410}
+main{padding:42px 0 60px}
+section{scroll-margin-top:20px}
+#ingredients{border-right:1px solid var(--line);padding-right:11%}
+h2{font-size:clamp(32px,3vw,44px);letter-spacing:-.045em}
+h3{font-size:26px;letter-spacing:-.025em}
+form h3{margin:25px 0 6px}
+label{display:flex;gap:13px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+input{width:19px;height:19px;accent-color:var(--ink);flex:none;margin:0;transform:translateY(3px)}
+input:checked+span{text-decoration:line-through;color:#616568}
+.reset{color:var(--red);font-size:14px}
+ol{padding:0;list-style:none;counter-reset:n;margin:0}
+li{padding:28px 0 24px 58px;position:relative;border-bottom:1px solid var(--line)}
+li:before{counter-increment:n;content:counter(n);position:absolute;left:0;top:23px;background:var(--ink);color:white;width:38px;height:38px;border-radius:100%;text-align:center;font:italic 24px/38px Georgia}
+p{margin:10px 0 0}
+aside{border-left:3px solid var(--red);padding:4px 0 4px 16px;margin:20px 0;font:18px/1.45 Georgia,serif}
+.timer{flex-wrap:wrap;margin-top:16px;gap:8px}
+select{min-height:44px;padding:0 8px}
+output{font-weight:bold;font-variant-numeric:tabular-nums}
+footer{border-top:4px double;padding:22px 0 35px;font:italic 19px Georgia}
+:focus-visible{outline:3px solid #1473aa;outline-offset:4px}
+@media(max-width:850px){
+body{max-width:640px}
+.hero,main{display:block;padding:28px 0}
+.hero img{min-height:0;aspect-ratio:1.46;margin-top:24px;display:block}
+nav a{display:none}
+#ingredients{border:0;padding:0 0 38px}
+h1{font-size:clamp(43px,11.3vw,75px);margin:16px 0}
+em{display:inline}
+.brand svg{width:46px}
+header{padding:10px 0}
+.print{padding:0 10px;gap:6px}
+.stats{margin:18px 0;font-size:14px}
+li{padding-left:45px}
+li:before{width:32px;height:32px;line-height:32px}
+}
+@media print{
+@page{margin:13mm}
+body{width:100%;max-width:none;background:white;color:black;font-size:10pt}
+header,.cta,.timer,.reset,img,footer{display:none!important}
+.hero{display:block;padding:0 0 12px}
+h1{font-size:32pt;margin:10px 0}em{display:inline}
+.intro{max-width:none;font-size:12pt}.stats{margin:8px 0}
+main{display:grid;grid-template-columns:37% 60%;padding:16px 0}
+#ingredients{padding-right:12px}h2{font-size:20pt}h3{font-size:13pt}
+label,li{padding:6px 0;break-inside:avoid}input{width:12px;height:12px}
+input:checked+span{text-decoration:none;color:black}
+li:before{position:static;float:left;background:none;color:black;font:bold 13pt Georgia;width:20px;height:auto}
+aside{font-size:10pt}form h3{margin:12px 0 0}p{margin:4px 0}
+}
+.all{width:fit-content;color:var(--red);margin-top:8px}.all:hover{text-decoration:underline}.hero{padding-top:12px}@media print{.all{display:none}}</style>
+<header id="top">
+<a class="brand" href="./"><svg viewBox="0 0 100 70" aria-hidden="true" style="transform:rotate(-24deg)"><g fill="currentColor"><path d="M29 32Q40 22 57 29L60 38Q42 45 29 37ZM61 29L67 30L69 38L62 38ZM71 30L77 31L78 38H72ZM81 32Q95 21 94 33Q101 36 93 40Q90 48 81 37Z"/><path id="claw" d="M35 30L27 19Q30 4 5 3L15 11L4 9Q10 25 23 21L32 32Z"/><use href="#claw" transform="translate(0 69) scale(1 -1)"/></g><g stroke-width="2.6"><path id="legs" d="M32 33Q18 26 2 30M40 29L36 17L29 13M47 29L45 16L37 9M54 29L55 17L49 9"/><use href="#legs" transform="translate(0 69) scale(1 -1)"/></g></svg>Luciano’s Table</a>
+<nav><a href="#ingredients">Ingredients</a><a href="#method">Directions</a><button class="print" onclick="window.print()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM18 11h1"/></svg>Print</button></nav></header>
+<a class="all" href="./">← All recipes</a>
+<div class="hero"><div>
+<div class="small">Recipe by Lou Luciano</div>
+<h1>Lobster <em>DeAvlo</em></h1>
+<p class="intro">A whole head of garlic, a slow-simmered tomato sauce and sweet chunks of lobster over linguine. Add as much red pepper as you like.</p>
+<div class="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>2 hr 5 min to 2 hr 45 min<span>Simmer time</span></div>
+<a class="cta" href="#method">Start cooking <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</div><img src="lobster-deavlo.webp" alt="Linguine in red tomato sauce with chunks of lobster and fresh parsley"></div>
+<main>
+<section id="ingredients"><div class="row"><h2>Ingredients</h2><button class="reset" onclick="document.querySelector('form').reset()">Clear checks</button></div>
+<form>
+<h3>For the sauce</h3>
+<label><input type="checkbox"><span>Virgin olive oil, enough to coat the pan</span></label>
+<label><input type="checkbox"><span><b>1 whole head</b> of garlic, minced</span></label>
+<label><input type="checkbox"><span><b>1 can (28 oz)</b> Pastene Kitchen Ready ground peeled tomatoes</span></label>
+<label><input type="checkbox"><span>Contadina garlic-flavored tomato paste</span></label>
+<label><input type="checkbox"><span><b>About 1 tbsp</b> Italian seasoning, plus more to taste</span></label>
+<label><input type="checkbox"><span><b>1 tsp to 1 tbsp</b> crushed red pepper, optional and to taste</span></label>
+<h3>For the lobster</h3>
+<label><input type="checkbox"><span><b>2–4</b> cooked lobster bodies</span></label>
+<label><input type="checkbox"><span><b>4–5 lb</b> cooked lobster meat, cut into small chunks</span></label>
+<h3>To serve</h3>
+<label><input type="checkbox"><span>Linguine</span></label>
+<label><input type="checkbox"><span>Fresh Italian parsley leaves, optional</span></label>
+</form>
+<aside>Lou’s recipe leaves the amounts of tomato paste and linguine open. Stir in the paste a little at a time and cook enough pasta for your table.</aside>
+</section>
+<section id="method"><h2>Directions</h2>
+<ol>
+<li><h3>Soften the garlic</h3><p>Coat the bottom of a large pot with olive oil and warm it over low heat. Stir in the minced garlic. Cook for several minutes until fragrant. <strong>Keep the garlic pale so it doesn’t burn.</strong></p></li>
+<li><h3>Build the tomato sauce</h3><p>Pour the entire can of tomatoes over the garlic. Stir in the tomato paste until it blends into the sauce, then add the Italian seasoning. For a little heat, stir in some crushed red pepper now.</p></li>
+<li><h3>Simmer the lobster bodies</h3><p>Add the cooked lobster bodies. <strong>Save the meat for the next step.</strong> Bring the sauce just to a boil, then lower the heat until you see gentle bubbles. Simmer for <b>1½ to 2 hours</b>.</p><p>Stir occasionally. If the sauce gets too thick, add a splash of water at a time to loosen it.</p><div class="timer" data-min="90" data-max="120" data-name="Lobster bodies"></div></li>
+<li><h3>Add the lobster meat</h3><p>Lift out the bodies and check the sauce for stray shell pieces. Taste and adjust the seasoning. Stir in the cooked lobster meat and simmer gently for <b>35 to 45 minutes</b>.</p><div class="timer" data-min="35" data-max="45" data-name="Lobster meat"></div></li>
+<li><h3>Cook the linguine</h3><p>As the sauce finishes, bring a separate pot of water to a boil. Add the linguine and follow the package timing. Taste a strand. It should be tender with a little firmness in the center. Drain in a colander.</p></li>
+<li><h3>Bring it to the table</h3><p>Transfer the linguine to a serving bowl. Spoon the sauce over the pasta, making sure everyone gets chunks of lobster. Finish with fresh Italian parsley and pass the crushed red pepper so each person can adjust the heat.</p></li>
+</ol></section></main>
+<footer class="row">Recipe by Lou Luciano <a href="#top">Back to top ↑</a></footer>
+<script>
+for(const box of document.querySelectorAll('.timer')){
+ const {min,max,name}=box.dataset;
+ box.innerHTML='<select aria-label="'+name+' simmer time"></select><button>Start timer</button><output role="timer"></output><button hidden>Reset</button><span role="status"></span>';
+ const [select,toggle,clock,reset,status]=box.children;
+ for(let i=+min;i<=+max;i+=5)select.add(new Option(i+' min',i));
+ let remaining,end,id;
+ function clear(){
+ clearInterval(id);id=null;remaining=select.value*60000;select.disabled=false;toggle.textContent='Start timer';reset.style.display='none';clock.textContent=status.textContent='';
+ }
+ function tick(){
+ remaining=Math.max(0,end-Date.now());
+ let t=Math.ceil(remaining/1000);
+ clock.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+ if(!t){clear();status.textContent=name+' timer finished. Check the sauce.'}
+ }
+ toggle.onclick=()=>{
+ if(id){tick();if(!id)return;clearInterval(id);id=null;toggle.textContent='Resume';return}
+ end=Date.now()+remaining;select.disabled=true;toggle.textContent='Pause';reset.hidden=false;reset.style.display='flex';status.textContent='';id=setInterval(tick,500);tick();
+ };
+ reset.onclick=select.onchange=clear;clear();
+}
+</script></html>
