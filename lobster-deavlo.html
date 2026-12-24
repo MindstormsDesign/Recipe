@@ -102,9 +102,10 @@ aside{font-size:10pt}form h3{margin:12px 0 0}p{margin:4px 0}
 <label><input type="checkbox"><span>Contadina garlic-flavored tomato paste</span></label>
 <label><input type="checkbox"><span><b>About 1 tbsp</b> Italian seasoning, plus more to taste</span></label>
 <label><input type="checkbox"><span><b>1 tsp to 1 tbsp</b> crushed red pepper, optional and to taste</span></label>
-<h3>For the lobster</h3>
-<label><input type="checkbox"><span><b>2–4</b> cooked lobster bodies</span></label>
-<label><input type="checkbox"><span><b>4–5 lb</b> cooked lobster meat, cut into small chunks</span></label>
+<h3>For the lobster · choose one</h3>
+<label><input type="checkbox"><span><b>3 whole Maine lobsters, 1½ lb each</b>, plus water and salt for boiling</span></label>
+<label><input type="checkbox"><span>Or use Lou’s original quantities of <b>2–4 cooked bodies</b> and <b>4–5 lb cooked lobster meat</b>, cut into small chunks</span></label>
+<aside>Three whole lobsters weigh 4½ lb with their shells. They yield less meat than Lou’s original batch. Use all the meat you pick for this smaller version.</aside>
 <h3>To serve</h3>
 <label><input type="checkbox"><span>Linguine</span></label>
 <label><input type="checkbox"><span>Fresh Italian parsley leaves, optional</span></label>
@@ -113,6 +114,13 @@ aside{font-size:10pt}form h3{margin:12px 0 0}p{margin:4px 0}
 </section>
 <section id="method"><h2>Directions</h2>
 <ol>
+<li><h3>Boil the three lobsters</h3>
+<p>Already using cooked lobster? Skip to step 2.</p>
+<p>Bring enough salted water to cover the lobsters to a rolling boil in a large stockpot. Carefully lower the three <b>1½ lb lobsters</b> into the water with tongs. If they don’t fit comfortably, cook in batches.</p>
+<p><strong>Start the timer when the water returns to a rolling boil.</strong> Boil for about <b>10–12 minutes per batch</b>. The time depends on the weight of one lobster, so all three can cook together in the same 10–12 minutes.</p>
+<div class="timer" data-name="Lobster boil" data-min="10" data-max="12" data-step="1" data-done="Check each lobster for 145°F."></div>
+<p>Start checking at 10 minutes. The thickest part of each tail and claw should reach <b>145°F</b> and look pearly and opaque. If needed, keep boiling and check again after a minute.</p>
+<p>Lift the lobsters out with tongs. Once cool enough to handle, pick the meat from the tails, claws and knuckles. Cut it into small chunks and refrigerate promptly until step 5. Reserve the bodies for step 4.</p></li>
 <li><h3>Soften the garlic</h3><p>Coat the bottom of a large pot with olive oil and warm it over low heat. Stir in the minced garlic. Cook for several minutes until fragrant. <strong>Keep the garlic pale so it doesn’t burn.</strong></p></li>
 <li><h3>Build the tomato sauce</h3><p>Pour the entire can of tomatoes over the garlic. Stir in the tomato paste until it blends into the sauce, then add the Italian seasoning. For a little heat, stir in some crushed red pepper now.</p></li>
 <li><h3>Simmer the lobster bodies</h3><p>Add the cooked lobster bodies. <strong>Save the meat for the next step.</strong> Bring the sauce just to a boil, then lower the heat until you see gentle bubbles. Simmer for <b>1½ to 2 hours</b>.</p><p>Stir occasionally. If the sauce gets too thick, add a splash of water at a time to loosen it.</p><div class="timer" data-min="90" data-max="120" data-name="Lobster bodies"></div></li>
@@ -124,9 +132,9 @@ aside{font-size:10pt}form h3{margin:12px 0 0}p{margin:4px 0}
 <script>
 for(const box of document.querySelectorAll('.timer')){
  const {min,max,name}=box.dataset;
- box.innerHTML='<select aria-label="'+name+' simmer time"></select><button>Start timer</button><output role="timer"></output><button hidden>Reset</button><span role="status"></span>';
+ box.innerHTML='<select aria-label="'+name+' duration"></select><button>Start timer</button><output role="timer"></output><button hidden>Reset</button><span role="status"></span>';
  const [select,toggle,clock,reset,status]=box.children;
- for(let i=+min;i<=+max;i+=5)select.add(new Option(i+' min',i));
+ for(let i=+min;i<=+max;i+=Number(box.dataset.step || 5))select.add(new Option(i+' min',i));
  let remaining,end,id;
  function clear(){
  clearInterval(id);id=null;remaining=select.value*60000;select.disabled=false;toggle.textContent='Start timer';reset.style.display='none';clock.textContent=status.textContent='';
@@ -135,7 +143,7 @@ for(const box of document.querySelectorAll('.timer')){
  remaining=Math.max(0,end-Date.now());
  let t=Math.ceil(remaining/1000);
  clock.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
- if(!t){clear();status.textContent=name+' timer finished. Check the sauce.'}
+ if(!t){clear();status.textContent=name+' timer finished. '+(box.dataset.done || 'Check the sauce.')}
  }
  toggle.onclick=()=>{
  if(id){tick();if(!id)return;clearInterval(id);id=null;toggle.textContent='Resume';return}
